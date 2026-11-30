@@ -1,45 +1,49 @@
 ---
 import './ContactModal.css';
+import { getLangFromUrl, getContent, localizePath } from '../../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const { contact_modal: t } = getContent(lang);
 ---
 
 <div class="o-contact-modal" id="contactModal" aria-hidden="true">
   <div class="o-contact-modal__backdrop" id="contactModalBackdrop"></div>
   
   <div class="o-contact-modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="o-contact-modal__close" id="contactModalClose" aria-label="Cerrar modal">✕</button>
+    <button class="o-contact-modal__close" id="contactModalClose" aria-label={t.closeLabel}>✕</button>
     
-    <h2 class="o-contact-modal__title" id="modalTitle">Hablemos</h2>
-    <p class="o-contact-modal__desc">Déjame tus datos y me pondré en contacto contigo muy pronto.</p>
+    <h2 class="o-contact-modal__title" id="modalTitle">{t.title}</h2>
+    <p class="o-contact-modal__desc">{t.description}</p>
     
-    <form class="o-contact-form" action="/gracias" method="GET">
+    <form class="o-contact-form" action={localizePath('thanks', lang)} method="GET">
       <div class="m-form-field">
-        <label for="contactName" class="a-label">Tu nombre</label>
-        <input type="text" id="contactName" name="name" class="a-input" required placeholder="Ej. María Pérez" />
+        <label for="contactName" class="a-label">{t.nameLabel}</label>
+        <input type="text" id="contactName" name="name" class="a-input" required placeholder={t.namePlaceholder} />
       </div>
       
       <div class="m-form-field">
-        <label for="contactEmail" class="a-label">Tu email</label>
-        <input type="email" id="contactEmail" name="email" class="a-input" required placeholder="hola@tuempresa.com" />
+        <label for="contactEmail" class="a-label">{t.emailLabel}</label>
+        <input type="email" id="contactEmail" name="email" class="a-input" required placeholder={t.emailPlaceholder} />
       </div>
       
       <div class="m-form-field">
-        <label for="contactCompany" class="a-label">Empresa a la que representas</label>
-        <input type="text" id="contactCompany" name="company" class="a-input" required placeholder="Nombre de tu empresa o estudio" />
+        <label for="contactCompany" class="a-label">{t.companyLabel}</label>
+        <input type="text" id="contactCompany" name="company" class="a-input" required placeholder={t.companyPlaceholder} />
       </div>
       
       <div class="m-form-field">
-        <label for="contactMessage" class="a-label">Tu mensaje</label>
-        <textarea id="contactMessage" name="message" class="a-textarea" required placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        <label for="contactMessage" class="a-label">{t.messageLabel}</label>
+        <textarea id="contactMessage" name="message" class="a-textarea" required placeholder={t.messagePlaceholder}></textarea>
       </div>
       
       <div class="m-checkbox-field">
         <input type="checkbox" id="contactTerms" name="terms" class="a-checkbox" required />
         <label for="contactTerms" class="a-checkbox-label">
-          Acepto la <a href="#">política de tratamiento de datos</a>
+          {t.termsPrefix} <a href={localizePath('privacy', lang)} target="_blank">{t.termsLink}</a>
         </label>
       </div>
       
-      <button type="submit" class="a-submit-btn">Enviar</button>
+      <button type="submit" class="a-submit-btn">{t.submitText}</button>
     </form>
   </div>
 </div>

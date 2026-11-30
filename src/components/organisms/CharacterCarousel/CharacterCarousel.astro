@@ -1,11 +1,15 @@
 ---
 import './CharacterCarousel.css';
+import type { SiteContent } from '../../../i18n/content/es';
+
+interface Props { data: SiteContent['character_carousel']; }
+const { data } = Astro.props;
 
 const row1 = [
   { src: '/img/personajes/ahsoka-main_88c206d7.jpeg', alt: 'Ahsoka' },
   { src: '/img/personajes/Violeta.png', alt: 'Violeta' },
   { src: '/img/personajes/raven-portrait.png', alt: 'Raven' },
-  { src: '/img/personajes/1_obDCz57X7D2Kd1XvcdI0Iw.jpg', alt: 'Personaje' },
+  { src: '/img/personajes/1_obDCz57X7D2Kd1XvcdI0Iw.jpg', alt: data.characterAlt },
   { src: '/img/personajes/p_kimpossible_21235_e9aff5f7.jpeg', alt: 'Kim Possible' },
   { src: '/img/personajes/rory_girlmore.jpg_861620139.webp', alt: 'Rory Gilmore' },
 ];
@@ -13,9 +17,9 @@ const row1 = [
 const row2 = [
   { src: '/img/personajes/squidgame-unit-107-0013-min-1632923463.avif', alt: 'Squid Game' },
   { src: '/img/personajes/images.jpeg', alt: 'Teemo' },
-  { src: '/img/personajes/image-0.jpeg', alt: 'Personaje' },
-  { src: '/img/personajes/Atras.jpeg', alt: 'Personaje' },
-  { src: '/img/personajes/Atras2.jpeg', alt: 'Personaje' },
+  { src: '/img/personajes/image-0.jpeg', alt: data.characterAlt },
+  { src: '/img/personajes/Atras.jpeg', alt: data.characterAlt },
+  { src: '/img/personajes/Atras2.jpeg', alt: data.characterAlt },
 ];
 
 
@@ -26,23 +30,14 @@ const row2 = [
 
   <div class="o-char-carousel__reveal-text">
     <p class="o-char-carousel__paragraph">
-      {
-        "Porque llevo más de 33 años".split(" ").map((word) => (
-          <span class="o-char-carousel__word">{word} </span>
-        ))
-      }
-      <br />
-      {
-        "doblando personajes que aún".split(" ").map((word) => (
-          <span class="o-char-carousel__word">{word} </span>
-        ))
-      }
-      <br />
-      {
-        "hoy llevas en el corazón".split(" ").map((word) => (
-          <span class="o-char-carousel__word">{word} </span>
-        ))
-      }
+      {data.revealTextLines.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line.split(" ").map((word) => (
+            <span class="o-char-carousel__word">{word} </span>
+          ))}
+        </>
+      ))}
     </p>
   </div>
   <div class="o-char-carousel__inner">

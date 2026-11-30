@@ -2,19 +2,21 @@
 import './Direction.css';
 import Title from '../../atoms/Title/Title.astro';
 import Paragraph from '../../atoms/Paragraph/Paragraph.astro';
-import { getDirectionWorks } from '../../../services/getServices/getDirection.js';
+import type { SiteContent } from '../../../i18n/content/es';
 
-const works = await getDirectionWorks();
+interface Props { data: SiteContent['direction']; }
+const { data } = Astro.props;
+const works = data.works;
 ---
 
 <section class="o-direction" id="direccion">
   <div class="o-direction__container">
     <div class="o-direction__header">
       <div class="o-direction__header-text">
-        <span class="o-direction__subtitle">Trayectoria Creativa</span>
-        <Title text="Dirección de Doblaje" level={2} size="xl" className="o-direction__title" shouldReveal={true} />
+        <span class="o-direction__subtitle">{data.subtitle}</span>
+        <Title text={data.title} level={2} size="xl" className="o-direction__title" shouldReveal={true} />
         <Paragraph 
-          text="Liderando el arte de la interpretación vocal y la dirección artística en proyectos de animación de clase mundial para estudios legendarios como Studio Ghibli y Dreamworks." 
+          text={data.description}
           size="lg" 
           className="o-direction__description" 
         />

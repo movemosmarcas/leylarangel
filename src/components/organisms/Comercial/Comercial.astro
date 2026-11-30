@@ -1,5 +1,9 @@
 ---
 import './Comercial.css';
+import type { SiteContent } from '../../../i18n/content/es';
+
+interface Props { data: SiteContent['comercial']; logoAnimationAlt: string; }
+const { data, logoAnimationAlt } = Astro.props;
 import cocaColaLogo from '../../../assets/img/Coca-Cola_logo_white.png';
 import mymLogo from '../../../assets/img/mym.png';
 import lorealLogo from '../../../assets/img/LOreal-Logo.png';
@@ -27,17 +31,15 @@ const currentlyOnAirBrands = [
     <div class="o-comercial__header">
       <div class="o-comercial__header-image">
         <div class="o-comercial__gif-sequence">
-          <img src="/img/logo1.png" alt="Leyla Rangel Animación 1" class="o-comercial__gif-frame frame-1" />
-          <img src="/img/logo2.png" alt="Leyla Rangel Animación 2" class="o-comercial__gif-frame frame-2" />
-          <img src="/img/logo3.png" alt="Leyla Rangel Animación 3" class="o-comercial__gif-frame frame-3" />
+          <img src="/img/logo1.png" alt={`${logoAnimationAlt} 1`} class="o-comercial__gif-frame frame-1" />
+          <img src="/img/logo2.png" alt={`${logoAnimationAlt} 2`} class="o-comercial__gif-frame frame-2" />
+          <img src="/img/logo3.png" alt={`${logoAnimationAlt} 3`} class="o-comercial__gif-frame frame-3" />
         </div>
       </div>
       <div class="o-comercial__header-text">
-        <span class="o-comercial__subtitle">Locución Comercial</span>
-        <h2 class="o-comercial__title">La Voz que<br /><em>Mueve Marcas</em></h2>
-        <p class="o-comercial__intro">
-          Con más de <strong>33 años</strong> conectando marcas con audiencias a través del poder de mi voz, llevo mis interpretaciones desde grandes corporativos hasta campañas globales. Para mí, la locución comercial es el arte de comunicar en segundos lo que una marca representa para siempre.
-        </p>
+        <span class="o-comercial__subtitle">{data.subtitle}</span>
+        <h2 class="o-comercial__title">{data.titleLine1}<br /><em>{data.titleLine2}</em></h2>
+        <p class="o-comercial__intro" set:html={data.intro} />
       </div>
     </div>
 
@@ -59,14 +61,14 @@ const currentlyOnAirBrands = [
 
               <div class="o-audio-gallery__player">
                 <div class="o-audio-gallery__player-info">
-                  <span class="o-audio-gallery__demo-cat">Voz Institucional</span>
-                  <h3 class="o-audio-gallery__demo-title">COMERCIAL</h3>
+                  <span class="o-audio-gallery__demo-cat">{data.audioCategory}</span>
+                  <h3 class="o-audio-gallery__demo-title">{data.audioTitle}</h3>
                 </div>
 
                 <div class="o-audio-gallery__controls">
                   <audio id="audio-comercial-gallery" src="/audio/Leyla%20Rangel%20Demo%20Comercial.mp3"></audio>
                   
-                  <button class="o-audio-gallery__play-btn" aria-label="Reproducir">
+                  <button class="o-audio-gallery__play-btn" aria-label={data.playLabel}>
                     <span class="o-audio-gallery__icon-play">▶</span>
                     <span class="o-audio-gallery__icon-pause" style="display: none;">‖</span>
                   </button>
@@ -98,13 +100,13 @@ const currentlyOnAirBrands = [
 
               <div class="o-audio-gallery__player">
                 <div class="o-audio-gallery__player-info">
-                  <span class="o-audio-gallery__demo-cat">Voz Institucional</span>
-                  <h3 class="o-audio-gallery__demo-title">COMERCIAL (VIDEO)</h3>
+                  <span class="o-audio-gallery__demo-cat">{data.audioCategory}</span>
+                  <h3 class="o-audio-gallery__demo-title">{data.videoTitle}</h3>
                 </div>
 
                 <div class="o-audio-gallery__controls">
                   
-                  <button class="o-audio-gallery__play-btn" data-video-url="https://www.youtube.com/embed/yzuXm5L88G0?autoplay=1" aria-label="Reproducir Video">
+                  <button class="o-audio-gallery__play-btn" data-video-url="https://www.youtube.com/embed/yzuXm5L88G0?autoplay=1" aria-label={data.playVideoLabel}>
                     <span class="o-audio-gallery__icon-play">▶</span>
                   </button>
                   
@@ -114,9 +116,9 @@ const currentlyOnAirBrands = [
                   </div>
                   
                   <div class="o-audio-gallery__time" style="opacity: 0.5;">
-                    <span class="o-audio-gallery__current">Ver</span>
+                    <span class="o-audio-gallery__current">{data.watchLabel}</span>
                     <span class="o-audio-gallery__separator">-</span>
-                    <span class="o-audio-gallery__duration">Video</span>
+                    <span class="o-audio-gallery__duration">{data.videoLabel}</span>
                   </div>
                 </div>
               </div>
@@ -125,7 +127,7 @@ const currentlyOnAirBrands = [
 
         </div>
         <div class="o-comercial__currently-content">
-          <span class="o-comercial__currently-label">Marcas que llevan mi voz comercial</span>
+          <span class="o-comercial__currently-label">{data.brandsTitle}</span>
           <div class="o-comercial__carousel-container">
             <div class="o-comercial__carousel">
               <div class="o-comercial__carousel-track">

@@ -1,14 +1,18 @@
 ---
 import './Hero.css';
+import type { SiteContent } from '../../../i18n/content/es';
+
+interface Props { data: SiteContent['hero_banner']; }
+const { data } = Astro.props;
 ---
 
 <section class="o-hero">
   <div class="o-hero__fixed-bg">
     <div class="o-hero__salmon-panel">
-      <img src="/img/logo-leyla.png" alt="Leyla Rangel Logo" class="o-hero__logo" />
+      <img src="/img/logo-leyla.png" alt={data.logoAlt} class="o-hero__logo" />
     </div>
     <div class="o-hero__image-panel">
-      <img src="/img/Imagen-Hero.png" alt="Leyla Rangel" class="o-hero__image" style="object-position: center center;" />
+      <img src="/img/Imagen-Hero.png" alt={data.imageAlt} class="o-hero__image" style="object-position: center center;" />
     </div>
 
 
@@ -16,12 +20,12 @@ import './Hero.css';
     <!-- Title is now INSIDE the sticky container to be clipped by its overflow -->
     <div class="o-hero__title-container">
       <h1 class="o-hero__title">
-        <span class="o-hero__title-line o-hero__title-line--bold">VOICE</span>
-        <span class="o-hero__title-line o-hero__title-line--thin">ARTIST</span>
+        <span class="o-hero__title-line o-hero__title-line--bold">{data.titleLine1}</span>
+        <span class="o-hero__title-line o-hero__title-line--thin">{data.titleLine2}</span>
       </h1>
       
       <div class="o-hero__cta">
-        <span class="o-hero__cta-text">Conóceme</span>
+        <span class="o-hero__cta-text">{data.ctaText}</span>
         <div class="o-hero__scroll-indicator">
           <div class="o-hero__scroll-dot"></div>
         </div>

@@ -1,0 +1,47 @@
+/* Selector de idioma: píldora fija junto al botón de menú (mismo estilo negro) */
+.m-lang-switcher {
+  position: fixed;
+  top: 25px;
+  right: calc(4vw + 68px);
+  height: 56px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 10000;
+  pointer-events: all;
+  font-family: var(--font-headings), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.m-lang-switcher__option {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.m-lang-switcher__option:hover,
+.m-lang-switcher__option:focus-visible {
+  color: var(--color-primary, #FFAB8E);
+}
+
+.m-lang-switcher__option--active {
+  color: #FFFFFF;
+}
+
+.m-lang-switcher__divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .m-lang-switcher {
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+}

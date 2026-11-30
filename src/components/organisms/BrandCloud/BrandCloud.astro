@@ -1,5 +1,9 @@
 ---
 import './BrandCloud.css';
+import type { SiteContent } from '../../../i18n/content/es';
+
+interface Props { data: SiteContent['brand_cloud']; }
+const { data } = Astro.props;
 
 import pixarLogo from '../../../assets/img/Pixar_logo.svg.png';
 import nickelodeonLogo from '../../../assets/img/Nickelodeon_2009_logo.svg.png';
@@ -19,7 +23,7 @@ const brands = [
 
 <section class="o-brand-cloud">
   <div class="o-brand-cloud__container">
-    <h2 class="o-brand-cloud__title">Marcas que llevan mi doblaje</h2>
+    <h2 class="o-brand-cloud__title">{data.title}</h2>
     <div class="o-brand-cloud__carousel">
       <div class="o-brand-cloud__track">
         {[...brands, ...brands, ...brands, ...brands].map((brand) => (

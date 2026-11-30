@@ -1,10 +1,12 @@
 ---
 // Component: Floats
+import { getLangFromUrl, getContent } from '../../../i18n/utils';
+const { floats } = getContent(getLangFromUrl(Astro.url));
 ---
 
 <div class="a-floats">
   <a href="#contacto" class="a-float-contact">
-    Contáctame
+    {floats.contactText}
   </a>
 </div>
 
