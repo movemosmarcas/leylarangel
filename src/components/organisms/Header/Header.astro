@@ -40,6 +40,9 @@ const navItems = nav.items.map((item) => ({
               <a href={item.href} class="o-header__nav-link">{item.label}</a>
             </li>
           ))}
+          <li class="o-header__nav-item o-header__nav-item--lang" style={`--index: ${navItems.length + 1};`}>
+            <LanguageSwitcher variant="menu" />
+          </li>
         </ul>
       </nav>
     </div>

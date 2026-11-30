@@ -1,23 +1,27 @@
-/* Selector de idioma: píldora fija junto al botón de menú (mismo estilo negro) */
+/* Selector de idioma */
 .m-lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-headings), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Escritorio: píldora fija junto al botón de menú (mismo estilo negro) */
+.m-lang-switcher--floating {
   position: fixed;
   top: 25px;
   right: calc(4vw + 68px);
   height: 56px;
   padding: 0 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   border-radius: 999px;
   background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   z-index: 10000;
   pointer-events: all;
-  font-family: var(--font-headings), sans-serif;
   font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
 }
 
 .m-lang-switcher__option {
@@ -39,9 +43,25 @@
   color: rgba(255, 255, 255, 0.3);
 }
 
+/* Dentro del menú hamburguesa: solo en móvil */
+.m-lang-switcher--menu {
+  display: none;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+}
+
+.m-lang-switcher--menu .m-lang-switcher__option--active {
+  color: var(--color-primary, #FFAB8E);
+}
+
+/* En móvil la píldora flotante tapaba el logo: el selector pasa al menú */
 @media (max-width: 768px) {
-  .m-lang-switcher {
-    padding: 0 14px;
-    font-size: 0.8rem;
+  .m-lang-switcher--floating {
+    display: none;
+  }
+  .m-lang-switcher--menu {
+    display: flex;
   }
 }

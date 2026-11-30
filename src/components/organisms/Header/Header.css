@@ -150,6 +150,11 @@
   transition-delay: calc(var(--index) * 0.07s);
 }
 
+/* Selector de idioma dentro del menú: solo en móvil */
+.o-header__nav-item--lang {
+  display: none;
+}
+
 /* Nav links styling */
 .o-header__nav-link {
   font-family: var(--font-headings);
@@ -323,6 +328,11 @@
   
   .o-header__nav-list {
     gap: 1.5vh;
+  }
+
+  .o-header__nav-item--lang {
+    display: block;
+    margin-top: 1.5vh;
   }
   
   .o-header__socials {

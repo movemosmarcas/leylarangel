@@ -2,6 +2,12 @@
 import './LanguageSwitcher.css';
 import { getLangFromUrl, getAlternatePath, getContent, languages, type Lang } from '../../../i18n/utils';
 
+interface Props {
+  /** floating: píldora fija junto al menú (escritorio). menu: dentro del menú hamburguesa (móvil). */
+  variant?: 'floating' | 'menu';
+}
+
+const { variant = 'floating' } = Astro.props;
 const current = getLangFromUrl(Astro.url);
 const { language_switcher } = getContent(current);
 const options = (Object.keys(languages) as Lang[]).map((lang) => ({
@@ -12,7 +18,7 @@ const options = (Object.keys(languages) as Lang[]).map((lang) => ({
 }));
 ---
 
-<nav class="m-lang-switcher" aria-label={language_switcher.label}>
+<nav class={`m-lang-switcher m-lang-switcher--${variant}`} aria-label={language_switcher.label}>
   {options.map((opt, i) => (
     <>
       {i > 0 && <span class="m-lang-switcher__divider" aria-hidden="true">/</span>}
