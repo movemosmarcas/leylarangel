@@ -230,7 +230,7 @@ export const es = {
       taglineLine2: 'Yo soy la voz detrás de las historias que marcaron tu vida.',
       imageAlt: 'Leyla Rangel',
     },
-    // Galería (fotos provisionales: reemplazar los archivos en public/img/galeria/; admite 6 a 8 fotos)
+    // Galería (fotos provisionales: reemplazar los archivos en public/img/galeria/; admite 5 a 8 fotos)
     gallery: {
       label: 'Galería de fotos',
       openLabel: 'Ver foto',
@@ -243,7 +243,6 @@ export const es = {
         { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel sonriendo' },
         { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel en el estudio de grabación' },
         { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel sonriendo hacia arriba' },
-        { src: '/img/galeria/galeria-06.jpg', alt: 'Leyla Rangel en sesión de fotos' },
       ],
     },
     // Doc. transcreación, TEXTO 4
