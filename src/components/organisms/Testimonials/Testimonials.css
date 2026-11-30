@@ -8,6 +8,13 @@
   z-index: 10;
 }
 
+/* El margen negativo sirve para montarse sobre la sección siguiente
+   (Últimas Historias). Si testimonios es la última sección, ese margen
+   hacía que el bloque negro tapara el footer. */
+.o-testimonials:last-of-type {
+  margin-bottom: 0;
+}
+
 .o-testimonials__container {
   max-width: 1200px;
   margin: 0 auto;

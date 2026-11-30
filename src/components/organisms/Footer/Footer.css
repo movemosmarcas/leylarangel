@@ -19,6 +19,11 @@
   overflow: hidden;
 }
 
+/* Footer más alto que la pantalla: va en el flujo normal, no fijo */
+.o-footer.o-footer--static {
+  position: relative;
+}
+
 .o-footer__container {
   max-width: 1200px;
   width: 100%;
@@ -165,7 +170,9 @@
 
 @media (max-width: 768px) {
   .o-footer {
-    padding: 60px 5vw 30px;
+    /* Espacio extra abajo para que el botón flotante "Contáctame"
+       no tape el copyright */
+    padding: 60px 5vw 90px;
   }
   .o-footer__container {
     gap: 30px;

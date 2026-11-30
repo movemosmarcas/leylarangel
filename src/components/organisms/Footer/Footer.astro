@@ -60,8 +60,13 @@ const navItems = nav.items.map((item) => ({
 
     // Bulletproof dynamic height setting
     const updateFooterMargin = () => {
+      // Si el footer no cabe en la pantalla (celulares o ventanas bajas),
+      // deja de ser fijo y va al final de la página: así se ve completo.
+      footer.classList.remove('o-footer--static');
       const height = footer.offsetHeight;
-      main.style.marginBottom = `${height}px`;
+      const fits = height <= window.innerHeight;
+      footer.classList.toggle('o-footer--static', !fits);
+      main.style.marginBottom = fits ? `${height}px` : '0px';
     };
 
     // Run initially
@@ -73,6 +78,7 @@ const navItems = nav.items.map((item) => ({
       ScrollTrigger.refresh();
     });
     resizeObserver.observe(footer);
+    window.addEventListener('resize', updateFooterMargin);
 
     // Subtle 3D parallax scroll reveal inside the footer elements as page rolls up
     gsap.fromTo('.o-footer__container',
