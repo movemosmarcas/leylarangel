@@ -1,7 +1,6 @@
 /* =====================
    PHOTO GALLERY (Sobre mí)
-   Mosaico editorial de 12 columnas. Pensado para 6 a 8 fotos:
-   el patrón se acomoda solo según cuántas haya.
+   Cuadrícula de 2 columnas para fotos horizontales 16:9 (1 columna en móvil).
 ===================== */
 .o-photo-gallery {
   position: relative;
@@ -13,29 +12,18 @@
 
 .o-photo-gallery__grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: clamp(110px, 13vw, 230px);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
+/* Fotos horizontales 16:9: se muestran completas, sin recortar caras */
 .o-photo-gallery__item {
   margin: 0;
   overflow: hidden;
   border-radius: 14px;
   background: #0d0d0d;
-  grid-column: span 6;
-  grid-row: span 3;
+  aspect-ratio: 16 / 9;
 }
-
-/* Bloque principal: retrato alto a la izquierda + 4 fotos a la derecha */
-.o-photo-gallery__item:nth-child(1) { grid-column: span 4; grid-row: span 4; }
-.o-photo-gallery__item:nth-child(2) { grid-column: span 5; grid-row: span 2; }
-.o-photo-gallery__item:nth-child(3) { grid-column: span 3; grid-row: span 2; }
-.o-photo-gallery__item:nth-child(4) { grid-column: span 3; grid-row: span 2; }
-.o-photo-gallery__item:nth-child(5) { grid-column: span 5; grid-row: span 2; }
-/* Fotos 6 y 7 van en pareja; si la 6 es la última, o con la 8, ocupan todo el ancho */
-.o-photo-gallery__item:nth-child(6):last-child,
-.o-photo-gallery__item:nth-child(8) { grid-column: span 12; grid-row: span 4; }
 
 .o-photo-gallery__trigger {
   position: relative;
@@ -54,7 +42,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center;
   filter: grayscale(1) brightness(0.82) contrast(1.05);
   transition: filter 0.6s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -199,20 +187,10 @@
   }
   .o-photo-gallery__grid {
     grid-template-columns: 1fr;
-    grid-auto-rows: auto;
     gap: 14px;
   }
-  .o-photo-gallery__item,
-  .o-photo-gallery__item:nth-child(n),
-  .o-photo-gallery__item:nth-child(6):last-child,
-  .o-photo-gallery__item:nth-child(8) {
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .o-photo-gallery__item {
     border-radius: 10px;
-  }
-  .o-photo-gallery__trigger,
-  .o-photo-gallery__image {
-    height: auto;
   }
   .o-photo-gallery__trigger::after {
     border-radius: 10px;

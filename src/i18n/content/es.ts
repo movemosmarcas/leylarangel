@@ -230,7 +230,7 @@ export const es = {
       taglineLine2: 'Yo soy la voz detrás de las historias que marcaron tu vida.',
       imageAlt: 'Leyla Rangel',
     },
-    // Galería (fotos provisionales: reemplazar los archivos en public/img/galeria/; admite 5 a 8 fotos)
+    // Galería (fotos definitivas en public/img/galeria/, formato horizontal 16:9)
     gallery: {
       label: 'Galería de fotos',
       openLabel: 'Ver foto',
@@ -239,10 +239,11 @@ export const es = {
       nextLabel: 'Foto siguiente',
       items: [
         { src: '/img/galeria/galeria-01.jpg', alt: 'Retrato de Leyla Rangel' },
-        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel cantando frente al micrófono' },
-        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel sonriendo' },
-        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel en el estudio de grabación' },
-        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel sonriendo hacia arriba' },
+        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel mirando a cámara' },
+        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel en retrato' },
+        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel con audífonos en el estudio de grabación' },
+        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel sonriendo frente al micrófono' },
+        { src: '/img/galeria/galeria-06.jpg', alt: 'Leyla Rangel grabando en cabina' },
       ],
     },
     // Doc. transcreación, TEXTO 4
@@ -267,16 +268,16 @@ export const es = {
       playLabel: 'Reproducir demo de',
       unavailableLabel: 'Demo no disponible',
       items: [
-        { character: 'Hermione Granger', work: 'Harry Potter y el Misterio del Príncipe', audio: '/audio/Hermione.mp3' },
-        { character: 'Ahsoka', work: 'El Libro de Boba Fett (Luke y Ahsoka)', audio: '/audio/Ahsoka.mp3' },
-        { character: 'Charlotte LaBouff', work: 'La Princesa y el Sapo', audio: '/audio/La princesa y el sapo.mp3' },
-        { character: 'Violeta Parr', work: 'Los Increíbles 2', audio: '/audio/Los-Increibles.mp3' },
-        { character: 'Raven', work: 'Es tan Raven (Intro)', audio: '/audio/Raven.mp3' },
-        { character: 'Kim', work: 'Kim Posible', audio: '/audio/Kim.mp3' },
-        { character: 'Hazel Grace Lancaster', work: 'Bajo la Misma Estrella', audio: '/audio/Hazel.mp3' },
-        { character: 'Entrapta', work: 'She-Ra y las Princesas del Poder', audio: '/audio/Entrapta.mp3' },
-        { character: 'Luan Loud', work: 'La Casa Loud', audio: '/audio/Luan.mp3' },
-        { character: 'Sweetie Belle', work: 'My Little Pony', audio: '/audio/Sweetie.mp3' },
+        { character: 'Hermione Granger', work: 'Harry Potter y el Misterio del Príncipe', audio: '/audio/hermione.mp3' },
+        { character: 'Ahsoka', work: 'El Libro de Boba Fett (Luke y Ahsoka)', audio: '/audio/ahsoka.mp3' },
+        { character: 'Charlotte LaBouff', work: 'La Princesa y el Sapo', audio: '/audio/charlotte-labouff.mp3' },
+        { character: 'Violeta Parr', work: 'Los Increíbles 2', audio: '/audio/violeta-parr.mp3' },
+        { character: 'Raven', work: 'Es tan Raven (Intro)', audio: '/audio/raven.mp3' },
+        { character: 'Kim', work: 'Kim Posible', audio: '/audio/kim.mp3' },
+        { character: 'Hazel Grace Lancaster', work: 'Bajo la Misma Estrella', audio: '/audio/hazel.mp3' },
+        { character: 'Entrapta', work: 'She-Ra y las Princesas del Poder', audio: '/audio/entrapta.mp3' },
+        { character: 'Luan Loud', work: 'La Casa Loud', audio: '/audio/luan-loud.mp3' },
+        { character: 'Sweetie Belle', work: 'My Little Pony', audio: '/audio/sweetie-belle.mp3' },
       ],
     },
     direction: {
