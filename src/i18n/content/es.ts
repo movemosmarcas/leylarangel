@@ -53,7 +53,7 @@ export const es = {
       { label: 'Dirección', href: '#direccion' },
       { label: 'Comercial', href: '#comercial' },
       { label: 'Sobre mí', href: 'about' },
-      { label: 'Historias', href: 'stories' },
+      // { label: 'Historias', href: 'stories' }, // oculto mientras no haya historias publicadas
     ],
     logoAnimationAlt: 'Leyla Rangel Animación',
   },
