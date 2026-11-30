@@ -1,0 +1,160 @@
+---
+import './PhotoGallery.css';
+
+interface GalleryItem {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  data: {
+    label: string;
+    openLabel: string;
+    closeLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    items: GalleryItem[];
+  };
+}
+
+const { data } = Astro.props;
+---
+
+<section class="o-photo-gallery" aria-label={data.label}>
+  <div class="o-photo-gallery__grid">
+    {data.items.map((item, index) => (
+      <figure class="o-photo-gallery__item">
+        <button
+          type="button"
+          class="o-photo-gallery__trigger"
+          data-gallery-index={index}
+          aria-label={`${data.openLabel}: ${item.alt}`}
+        >
+          <img
+            src={item.src}
+            alt={item.alt}
+            class="o-photo-gallery__image"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="o-photo-gallery__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        </button>
+      </figure>
+    ))}
+  </div>
+
+  <div
+    class="o-photo-gallery__lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label={data.label}
+    hidden
+  >
+    <button type="button" class="o-photo-gallery__close" aria-label={data.closeLabel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <button type="button" class="o-photo-gallery__nav o-photo-gallery__nav--prev" aria-label={data.prevLabel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <figure class="o-photo-gallery__stage">
+      <img class="o-photo-gallery__stage-image" src="" alt="" />
+      <figcaption class="o-photo-gallery__counter"></figcaption>
+    </figure>
+    <button type="button" class="o-photo-gallery__nav o-photo-gallery__nav--next" aria-label={data.nextLabel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  function initPhotoGallery() {
+    const root = document.querySelector<HTMLElement>('.o-photo-gallery');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Cada foto se "revela" de abajo hacia arriba al entrar en pantalla
+    root.querySelectorAll<HTMLElement>('.o-photo-gallery__item').forEach((item) => {
+      const img = item.querySelector('.o-photo-gallery__image');
+      gsap.timeline({
+        scrollTrigger: { trigger: item, start: 'top 92%', toggleActions: 'play none none reverse' },
+      })
+        .fromTo(item, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power4.out' })
+        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.6, ease: 'power3.out' }, 0);
+    });
+
+    // Lightbox
+    const triggers = Array.from(root.querySelectorAll<HTMLButtonElement>('.o-photo-gallery__trigger'));
+    const images = triggers.map((t) => t.querySelector('img') as HTMLImageElement);
+    const lightbox = root.querySelector<HTMLElement>('.o-photo-gallery__lightbox')!;
+    // Se mueve al <body> para quedar por encima del header (fuera del contexto de apilamiento de la sección)
+    document.body.appendChild(lightbox);
+    const stageImage = lightbox.querySelector<HTMLImageElement>('.o-photo-gallery__stage-image')!;
+    const counter = lightbox.querySelector<HTMLElement>('.o-photo-gallery__counter')!;
+    const closeBtn = lightbox.querySelector<HTMLButtonElement>('.o-photo-gallery__close')!;
+    const prevBtn = lightbox.querySelector<HTMLButtonElement>('.o-photo-gallery__nav--prev')!;
+    const nextBtn = lightbox.querySelector<HTMLButtonElement>('.o-photo-gallery__nav--next')!;
+    let current = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const show = (index: number) => {
+      current = (index + images.length) % images.length;
+      const img = images[current];
+      gsap.fromTo(stageImage, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' });
+      stageImage.src = img.currentSrc || img.src;
+      stageImage.alt = img.alt;
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+    };
+
+    const open = (index: number) => {
+      lastFocus = document.activeElement as HTMLElement;
+      lightbox.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => lightbox.classList.add('is-open'));
+      show(index);
+      closeBtn.focus();
+    };
+
+    const close = () => {
+      lightbox.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      setTimeout(() => { lightbox.hidden = true; }, 400);
+      lastFocus?.focus();
+    };
+
+    triggers.forEach((t, i) => t.addEventListener('click', () => open(i)));
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => show(current - 1));
+    nextBtn.addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    // Deslizar en móvil
+    let touchX = 0;
+    lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPhotoGallery);
+  } else {
+    initPhotoGallery();
+  }
+  document.addEventListener('astro:page-load', initPhotoGallery);
+</script>

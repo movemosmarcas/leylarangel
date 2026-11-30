@@ -237,6 +237,22 @@ export const en: SiteContent = {
       taglineLine2: "I'm the voice behind the stories that shaped your life.",
       imageAlt: 'Leyla Rangel',
     },
+    // Gallery (placeholder photos: replace the files in public/img/galeria/; 6 to 8 photos)
+    gallery: {
+      label: 'Photo gallery',
+      openLabel: 'View photo',
+      closeLabel: 'Close',
+      prevLabel: 'Previous photo',
+      nextLabel: 'Next photo',
+      items: [
+        { src: '/img/galeria/galeria-01.jpg', alt: 'Portrait of Leyla Rangel' },
+        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel singing into the microphone' },
+        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel smiling' },
+        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel in the recording studio' },
+        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel smiling upwards' },
+        { src: '/img/galeria/galeria-06.jpg', alt: 'Leyla Rangel during a photo shoot' },
+      ],
+    },
     // Transcreation doc, TEXT 4
     bio: [
       'Trained in Performing Arts at <strong>CasAzul</strong>, I went pro in 2006, starring as the lead role in the play <em>Susana y los Jóvenes</em> by Jorge Ibargüengoitia, with the National Theatre Company (Mexico).',
