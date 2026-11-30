@@ -1,9 +1,32 @@
 ---
-import { getSeoData } from "../../../services/getServices/seo.service";
+import { seoMetadata } from "../../../services/metadata/seo.metadata";
+import {
+  getLangFromUrl,
+  getContent,
+  getPageKey,
+  routes,
+  languages,
+  defaultLang,
+  type Lang,
+} from "../../../i18n/utils";
 
-const path = Astro.url.pathname;
-const pageRoute = path === "/" ? "home" : path.replace(/\//g, "");
-const seoData = await getSeoData(pageRoute);
+const lang = getLangFromUrl(Astro.url);
+const { seo, meta } = getContent(lang);
+const pageKey = getPageKey(Astro.url) ?? "home";
+const pageSeo = seo[pageKey] ?? seo.home;
+const seoData: Record<string, any> = {
+  ...seoMetadata.default,
+  siteName: seo.siteName,
+  ...pageSeo,
+};
+
+// Enlaces hreflang a la misma página en cada idioma (solo si existe esa versión)
+const pageRoutes = routes[pageKey] as Partial<Record<Lang, string>>;
+const alternates = Astro.url.pathname.startsWith("/historias/")
+  ? []
+  : (Object.keys(languages) as Lang[])
+      .filter((l) => pageRoutes[l])
+      .map((l) => ({ lang: l, href: new URL(pageRoutes[l]!, Astro.site || Astro.url).href }));
 
 const {
   title,
@@ -33,6 +56,13 @@ const canonicalURL = new URL(
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href={favicon} />
 <meta name="generator" content={Astro.generator} />
+
+<!-- Idiomas -->
+{alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+{alternates.length > 1 && (
+  <link rel="alternate" hreflang="x-default" href={alternates.find((alt) => alt.lang === defaultLang)?.href} />
+)}
+<meta property="og:locale" content={meta.ogLocale} />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

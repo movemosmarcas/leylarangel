@@ -1,0 +1,92 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getLangFromUrl, getContent } from "../../i18n/utils";
+
+const { privacy: t } = getContent(getLangFromUrl(Astro.url));
+---
+
+<Layout>
+  
+  <main class="p-privacy">
+    <div class="p-privacy__container">
+      <h1 class="p-privacy__title">{t.title}</h1>
+      <p class="p-privacy__date">{t.updated}</p>
+      
+      <div class="p-privacy__content">
+        {t.sections.map((section) => (
+          <>
+            <h2>{section.heading}</h2>
+            <Fragment set:html={section.body} />
+          </>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .p-privacy {
+    padding: 180px 24px 100px;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    min-height: 100vh;
+  }
+  
+  .p-privacy__container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .p-privacy__title {
+    font-family: var(--font-headings);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: var(--color-primary, #FFAB8C);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .p-privacy__date {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .p-privacy__content h2 {
+    font-family: var(--font-headings);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: var(--color-white);
+  }
+  
+  .p-privacy__content :global(p),
+  .p-privacy__content :global(li) {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+  }
+  
+  .p-privacy__content :global(ul) {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .p-privacy__content :global(li) {
+    margin-bottom: 10px;
+  }
+  
+  @media (max-width: 768px) {
+    .p-privacy {
+      padding: 140px 24px 80px;
+    }
+  }
+</style>

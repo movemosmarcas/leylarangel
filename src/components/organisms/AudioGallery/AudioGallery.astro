@@ -1,11 +1,14 @@
 ---
 import './AudioGallery.css';
+import type { SiteContent } from '../../../i18n/content/es';
 
-const demos = [
+interface Props { data: SiteContent['audio_gallery']; }
+const { data } = Astro.props;
+
+// Medios fijos (imagen, video); los textos vienen de data.demos según el id.
+const demoMedia = [
   { 
     id: 'doblaje-gallery',
-    title: 'DOBLAJE', 
-    category: 'Interpretación',
     image: '/img/Carita-Demo-DOBLAJE.jpg',
     mobileImage: '/img/Carita-demo-2.png',
     videoUrl: 'https://www.youtube.com/embed/9E4rRHkrfGE?autoplay=1',
@@ -13,6 +16,10 @@ const demos = [
     titleLabel: 'SONIC EMOTIONS'
   }
 ];
+const demos = demoMedia.map((media) => {
+  const text = data.demos.find((d) => d.id === media.id);
+  return { ...media, file: undefined as string | undefined, title: text?.title ?? '', category: text?.category ?? '' };
+});
 ---
 
 <section class="o-audio-gallery" id="demos">
@@ -44,7 +51,7 @@ const demos = [
           <div class="o-audio-gallery__controls">
             {demo.videoUrl ? null : <audio id={`audio-${demo.id}`} src={demo.file}></audio>}
             
-            <button class="o-audio-gallery__play-btn" aria-label="Reproducir" data-video-url={demo.videoUrl}>
+            <button class="o-audio-gallery__play-btn" aria-label={data.playLabel} data-video-url={demo.videoUrl}>
               <span class="o-audio-gallery__icon-play">▶</span>
               {demo.videoUrl ? null : <span class="o-audio-gallery__icon-pause" style="display: none;">‖</span>}
             </button>
@@ -72,7 +79,7 @@ const demos = [
   <div class="o-audio-gallery__modal" id="videoModal">
     <div class="o-audio-gallery__modal-overlay" id="videoModalOverlay"></div>
     <div class="o-audio-gallery__modal-content">
-      <button class="o-audio-gallery__modal-close" id="videoModalClose" aria-label="Cerrar video">✕</button>
+      <button class="o-audio-gallery__modal-close" id="videoModalClose" aria-label={data.closeVideoLabel}>✕</button>
       <div class="o-audio-gallery__iframe-container">
         <iframe id="videoIframe" width="100%" height="100%" src="" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>

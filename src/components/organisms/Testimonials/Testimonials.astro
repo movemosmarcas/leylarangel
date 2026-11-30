@@ -1,51 +1,47 @@
 ---
 import './Testimonials.css';
+import type { SiteContent } from '../../../i18n/content/es';
 
-const testimonials = [
+interface Props { data: SiteContent['testimonials_group']; }
+const { data } = Astro.props;
+
+const people = [
   {
-    quote: "Tengo la fortuna de trabajar con Leyla desde hace más de 10 años, y a lo largo de todo este tiempo, siempre ha superado mis expectativas en cualquier proyecto. Su profesionalismo es indudable, pero lo que realmente la distingue es la combinación de talento, atención al detalle y, principalmente, la sensibilidad que aporta en cada grabación. Sin importar la complejidad del texto, Leyla siempre tiene la mejor actitud, lo que hace las sesiones muy ligeras y efectivas. Definitivamente, una de las mejores actrices y locutoras de la industria.",
     name: "Tamara Puente",
-    title: "Directora de Producción en Sound Map",
     image: "/img/Tamara2.png",
     mobileImage: "/img/Tamara-horizontal.jpg",
     bgColor: "#F3E7D7",
     imagePosition: "center 20%"
   },
   {
-    quote: "Trabajar con Leyla es asegurar que cada detalle del proyecto será atendido con el mayor de los cuidados. Siempre tiene una propuesta creativa que sale de lo convencional y el entusiasmo que pone en todo momento sin duda contagia al equipo que trabajamos con ella.",
     name: "Nihurka Zequera",
-    title: "Directora de Producción y Operaciones en New Art. New Art Group.",
     image: "/img/Nihurka2.jpeg",
     mobileImage: "/img/Nihurka-horizontal.jpg",
     bgColor: "#B2A0CA",
     imagePosition: "center bottom"
   },
   {
-    quote: "Trabajar con Leyla es una master class. Sea que te dirija, que actúe o cante, su nivel de precisión, compromiso y resultados es una experiencia siempre gratificante. Una rara combinación de talento, disciplina e inteligencia: de eso hay muy poco.",
     name: "Gaby Cárdenas",
-    title: "Actriz/Cantante/Directora Musical",
     image: "/img/Gavy.jpg",
     mobileImage: "/img/Gavy-horizontal.jpg",
     bgColor: "#BCCFC3",
     imagePosition: "center 20%"
   },
   {
-    quote: "Trabajar con Leyla Rangel es trabajar con una de las voces más bonitas de México y de latinoamérica. Para mí es una de las mejores actrices que tiene nuestro país.\nHay mucha riqueza en sus tonos.\nEs una actriz que entiende perfectamente lo que busco como director. Además es una excelente directora y locutora también.",
     name: "Pepe Toño Macías",
-    title: "Actor/ Locutor/Director de Doblaje",
     image: "/img/PEPETONO.png",
     mobileImage: "/img/PEPETONO-horizontal.jpg",
     bgColor: "#D7E3F3",
     imagePosition: "center top"
   },
   {
-    quote: "El nivel de talento, compromiso y profesionalismo de Leyla Rangel es de otro mundo. Un verdadero placer trabajar con ella todos los días",
     name: "Cipriano Escartín",
-    title: "AD Publicidad (Coppel)",
     bgColor: "#EAE5E0",
     noImage: true
   }
 ];
+// Las personas e imágenes son fijas; la cita y el cargo vienen traducidos en data (mismo orden).
+const testimonials = people.map((person, i) => ({ ...person, ...data.testimonials[i] }));
 ---
 
 <section class="o-testimonials" id="testimonios">
@@ -53,7 +49,7 @@ const testimonials = [
     <header class="o-testimonials__header">
       <h2 class="o-testimonials__title">
         {
-          "La voz elegida por marcas que no temen destacar.".split(" ").map((word) => (
+          data.title.split(" ").map((word) => (
             <span class="a-word-reveal">{word} </span>
           ))
         }

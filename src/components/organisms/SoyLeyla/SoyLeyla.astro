@@ -1,6 +1,10 @@
 ---
 import './SoyLeyla.css';
 import Btn from '../../atoms/Btn/Btn.astro';
+import type { SiteContent } from '../../../i18n/content/es';
+
+interface Props { data: SiteContent['soy_leyla']; aboutUrl: string; }
+const { data, aboutUrl } = Astro.props;
 ---
 
 <section class="o-soy-leyla" id="sobre-mi">
@@ -9,19 +13,17 @@ import Btn from '../../atoms/Btn/Btn.astro';
       <div class="o-soy-leyla__image-wrapper">
         <video src="/video/HD.mp4" class="o-soy-leyla__image" autoplay loop muted playsinline preload="metadata"></video>
       </div>
-      <p class="o-soy-leyla__video-credit">Agradecemos a In Sync Post Estudio de Grabación por todas las facilidades para la realización de este video, Cdmx 2026.</p>
+      <p class="o-soy-leyla__video-credit">{data.videoCredit}</p>
     </div>
     
     <div class="o-soy-leyla__content">
-      <span class="o-soy-leyla__tag">Sobre mí</span>
-      <h2 class="o-soy-leyla__title">SOY LEYLA RANGEL</h2>
+      <span class="o-soy-leyla__tag">{data.tag}</span>
+      <h2 class="o-soy-leyla__title">{data.title}</h2>
       <div class="o-soy-leyla__bio">
-        <p>
-          Con más de <span class="o-soy-leyla__accent">33 años de trayectoria</span>, he prestado mi voz para dar vida a personajes icónicos en el cine y la televisión. Mi pasión es contar historias a través de la interpretación vocal, fusionando técnica y emoción para conectar con audiencias de todo el mundo. Desde grandes producciones de <span class="o-soy-leyla__accent">Disney</span> hasta campañas publicitarias globales.
-        </p>
+        {data.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
       </div>
       <div class="o-soy-leyla__cta-container">
-        <Btn text="Conoce más sobre mí" url="/sobre-mi" variant="secondary" className="o-soy-leyla__btn" />
+        <Btn text={data.ctaText} url={aboutUrl} variant="secondary" className="o-soy-leyla__btn" />
       </div>
     </div>
   </div>

@@ -1,9 +1,21 @@
 ---
 import './Header.css';
+import LanguageSwitcher from '../../molecules/LanguageSwitcher/LanguageSwitcher.astro';
+import { getLangFromUrl, getContent, localizePath, type PageKey } from '../../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const { nav } = getContent(lang);
+const homePath = localizePath('home', lang);
+// Los items que empiezan por "#" son anclas de la home; el resto son claves de página.
+const navItems = nav.items.map((item) => ({
+  label: item.label,
+  href: item.href.startsWith('#') ? item.href : localizePath(item.href as PageKey, lang),
+}));
 ---
 
-<header class="o-header">
-  <button class="o-header__hamburger" aria-label="Abrir menú" aria-expanded="false">
+<header class="o-header" data-home-path={homePath}>
+  <LanguageSwitcher />
+  <button class="o-header__hamburger" aria-label={nav.openMenu} aria-expanded="false">
     <span class="o-header__hamburger-line o-header__hamburger-line--top"></span>
     <span class="o-header__hamburger-line o-header__hamburger-line--middle"></span>
     <span class="o-header__hamburger-line o-header__hamburger-line--bottom"></span>
@@ -15,35 +27,19 @@ import './Header.css';
     <div class="o-header__overlay-content">
       <div class="o-header__brand-visual">
         <div class="o-header__gif-sequence">
-          <img src="/img/logo1.png" alt="Leyla Rangel Animación 1" class="o-header__gif-frame frame-1" />
-          <img src="/img/logo2.png" alt="Leyla Rangel Animación 2" class="o-header__gif-frame frame-2" />
-          <img src="/img/logo3.png" alt="Leyla Rangel Animación 3" class="o-header__gif-frame frame-3" />
+          <img src="/img/logo1.png" alt={`${nav.logoAnimationAlt} 1`} class="o-header__gif-frame frame-1" />
+          <img src="/img/logo2.png" alt={`${nav.logoAnimationAlt} 2`} class="o-header__gif-frame frame-2" />
+          <img src="/img/logo3.png" alt={`${nav.logoAnimationAlt} 3`} class="o-header__gif-frame frame-3" />
         </div>
       </div>
 
       <nav class="o-header__nav">
         <ul class="o-header__nav-list">
-          <li class="o-header__nav-item" style="--index: 1;">
-            <a href="/" class="o-header__nav-link">Inicio</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 2;">
-            <a href="#demos" class="o-header__nav-link">Demos</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 3;">
-            <a href="#doblaje" class="o-header__nav-link">Doblaje</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 4;">
-            <a href="#direccion" class="o-header__nav-link">Dirección</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 5;">
-            <a href="#comercial" class="o-header__nav-link">Comercial</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 6;">
-            <a href="/sobre-mi" class="o-header__nav-link">Sobre mí</a>
-          </li>
-          <li class="o-header__nav-item" style="--index: 7;">
-            <a href="/historias" class="o-header__nav-link">Historias</a>
-          </li>
+          {navItems.map((item, index) => (
+            <li class="o-header__nav-item" style={`--index: ${index + 1};`}>
+              <a href={item.href} class="o-header__nav-link">{item.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
@@ -107,7 +103,9 @@ import './Header.css';
     navLinks.forEach(link => {
       link.addEventListener('click', (e) => {
         const href = link.getAttribute('href');
-        const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+        const homePath = (header as HTMLElement).dataset.homePath || '/';
+        const normalize = (p: string) => p.replace(/\/$/, '') || '/';
+        const isHome = normalize(window.location.pathname) === normalize(homePath) || window.location.pathname === '/index.html';
         
         // Check if it's a section anchor
         if (href.startsWith('#')) {
@@ -124,16 +122,16 @@ import './Header.css';
             }
           } else {
             // Navigate to homepage with anchor
-            window.location.href = '/' + href;
+            window.location.href = homePath + href;
           }
-        } else if (href === '/') {
+        } else if (href === homePath) {
           e.preventDefault();
           closeMenu();
           
           if (isHome) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            window.location.href = '/';
+            window.location.href = homePath;
           }
         } else {
           closeMenu();

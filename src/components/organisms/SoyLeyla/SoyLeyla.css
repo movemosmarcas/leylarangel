@@ -89,6 +89,10 @@
   color: rgba(255, 255, 255, 0.9);
 }
 
+.o-soy-leyla__bio p + p {
+  margin-top: 1em;
+}
+
 .o-soy-leyla__accent {
   color: var(--color-primary);
   font-weight: 600;

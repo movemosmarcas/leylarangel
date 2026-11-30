@@ -1,0 +1,30 @@
+---
+import './LanguageSwitcher.css';
+import { getLangFromUrl, getAlternatePath, getContent, languages, type Lang } from '../../../i18n/utils';
+
+const current = getLangFromUrl(Astro.url);
+const { language_switcher } = getContent(current);
+const options = (Object.keys(languages) as Lang[]).map((lang) => ({
+  lang,
+  code: lang.toUpperCase(),
+  name: languages[lang],
+  href: lang === current ? undefined : getAlternatePath(Astro.url, lang),
+}));
+---
+
+<nav class="m-lang-switcher" aria-label={language_switcher.label}>
+  {options.map((opt, i) => (
+    <>
+      {i > 0 && <span class="m-lang-switcher__divider" aria-hidden="true">/</span>}
+      {opt.href ? (
+        <a href={opt.href} hreflang={opt.lang} lang={opt.lang} class="m-lang-switcher__option" title={opt.name}>
+          {opt.code}
+        </a>
+      ) : (
+        <span class="m-lang-switcher__option m-lang-switcher__option--active" aria-current="true" title={opt.name}>
+          {opt.code}
+        </span>
+      )}
+    </>
+  ))}
+</nav>

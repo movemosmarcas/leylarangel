@@ -1,24 +1,30 @@
 ---
 import './Footer.css';
+import { getLangFromUrl, getContent, localizePath, type PageKey } from '../../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const { nav, footer } = getContent(lang);
+const homePath = localizePath('home', lang);
+// En el footer las anclas apuntan a la home del idioma actual (p. ej. /en/#demos).
+const navItems = nav.items.map((item) => ({
+  label: item.label,
+  href: item.href.startsWith('#') ? homePath + item.href : localizePath(item.href as PageKey, lang),
+}));
 ---
 
 <footer class="o-footer">
   <div class="o-footer__container">
     <!-- Centered Logo -->
     <div class="o-footer__logo-wrap">
-      <img src="/img/logo-leyla.png" alt="Leyla Rangel Logo" class="o-footer__logo" />
+      <img src="/img/logo-leyla.png" alt={footer.logoAlt} class="o-footer__logo" />
     </div>
 
     <!-- Centered Horizontal Navigation Menu (Matches the Hero navbar) -->
     <nav class="o-footer__nav">
       <ul class="o-footer__nav-list">
-        <li><a href="/" class="o-footer__link">Inicio</a></li>
-        <li><a href="/#demos" class="o-footer__link">Demos</a></li>
-        <li><a href="/#doblaje" class="o-footer__link">Doblaje</a></li>
-        <li><a href="/#direccion" class="o-footer__link">Dirección</a></li>
-        <li><a href="/#comercial" class="o-footer__link">Comercial</a></li>
-        <li><a href="/sobre-mi" class="o-footer__link">Sobre mí</a></li>
-        <li><a href="/historias" class="o-footer__link">Historias</a></li>
+        {navItems.map((item) => (
+          <li><a href={item.href} class="o-footer__link">{item.label}</a></li>
+        ))}
       </ul>
     </nav>
 
@@ -32,14 +38,11 @@ import './Footer.css';
     </div>
 
     <!-- Disclaimer -->
-    <p class="o-footer__disclaimer">
-      Todos los logotipos, audio y video propiedad de las Marcas Registradas, aparecen por cortesía. Todos los derechos reservados. No se pretende bajo ninguna circunstancia lucrar con dicho material se muestra únicamente para denotar la fuente del producto que ofrece el titular de la página. que es Locución y Doblaje.<br />
-      Todo el contenido multimedia presentado en este sitio web no tiene como objetivo lucrar con el mismo.
-    </p>
+    <p class="o-footer__disclaimer" set:html={footer.disclaimer} />
 
     <!-- Bottom footer credits -->
     <div class="o-footer__bottom">
-      <p class="o-footer__copy">&copy; {new Date().getFullYear()} Leyla Rangel. Todos los derechos reservados. | <a href="/politica-de-privacidad" style="color: inherit; text-decoration: underline; margin: 0 5px;">Política de Privacidad</a> | Desarrollado por <a href="https://movemosmarcas.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Movemos Marcas</a>.</p>
+      <p class="o-footer__copy">&copy; {new Date().getFullYear()} {footer.rights} | <a href={localizePath('privacy', lang)} style="color: inherit; text-decoration: underline; margin: 0 5px;">{footer.privacyLink}</a> | {footer.developedBy} <a href="https://movemosmarcas.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Movemos Marcas</a>.</p>
     </div>
   </div>
 </footer>

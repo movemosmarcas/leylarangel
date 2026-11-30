@@ -8,13 +8,19 @@ import ContactModal from "../components/organisms/ContactModal/ContactModal.astr
 import GSAPInit from "../components/atoms/GSAPInit/GSAPInit.astro";
 import { fade } from "astro:transitions";
 import "../styles/global.css";
+import { getLangFromUrl, getContent, localizePath } from "../i18n/utils";
 
 const path = Astro.url.pathname;
+const lang = getLangFromUrl(Astro.url);
+const { meta } = getContent(lang);
+const homePath = localizePath("home", lang);
+const normalize = (p: string) => p.replace(/\/$/, "") || "/";
+const isHome = normalize(path) === normalize(homePath);
 const { headerType } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" transition:name="root" transition:animate="none">
+<html lang={meta.htmlLang} transition:name="root" transition:animate="none">
   <head>
     <Head />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +37,7 @@ const { headerType } = Astro.props;
     <Header headerType={headerType} />
 
     <main
-      class={`main ${path === "/" ? "home" : ""} is-grid-form`}
+      class={`main ${isHome ? "home" : ""} is-grid-form`}
       transition:animate={fade({ duration: "0.9s" })}
     >
       <slot />

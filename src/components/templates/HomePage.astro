@@ -1,0 +1,35 @@
+---
+/**
+ * Home (compartida por / y /en/).
+ * Toma los textos del idioma de la URL y se los pasa a cada sección.
+ */
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../organisms/Hero/Hero.astro";
+import TextReveal from "../molecules/TextReveal/TextReveal.astro";
+import CharacterCarousel from "../organisms/CharacterCarousel/CharacterCarousel.astro";
+import AudioGallery from "../organisms/AudioGallery/AudioGallery.astro";
+import SoyLeyla from "../organisms/SoyLeyla/SoyLeyla.astro";
+import BrandCloud from "../organisms/BrandCloud/BrandCloud.astro";
+import Direction from "../organisms/Direction/Direction.astro";
+import Testimonials from "../organisms/Testimonials/Testimonials.astro";
+import Comercial from "../organisms/Comercial/Comercial.astro";
+import { getLangFromUrl, getContent, localizePath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const content = getContent(lang);
+---
+
+<Layout>
+  <div class="u-dark-theme">
+    <Hero data={content.hero_banner} />
+    <TextReveal data={content.text_reveal} />
+    <CharacterCarousel data={content.character_carousel} />
+    <SoyLeyla data={content.soy_leyla} aboutUrl={localizePath("about", lang)} />
+    <BrandCloud data={content.brand_cloud} />
+    <AudioGallery data={content.audio_gallery} />
+    <Direction data={content.direction} />
+    <Comercial data={content.comercial} logoAnimationAlt={content.nav.logoAnimationAlt} />
+    <Testimonials data={content.testimonials_group} />
+    {/* <UltimasHistorias /> (oculta temporalmente) */}
+  </div>
+</Layout>
