@@ -237,7 +237,7 @@ export const en: SiteContent = {
       taglineLine2: "I'm the voice behind the stories that shaped your life.",
       imageAlt: 'Leyla Rangel',
     },
-    // Gallery (placeholder photos: replace the files in public/img/galeria/; 5 to 8 photos)
+    // Gallery (final photos in public/img/galeria/, landscape 16:9)
     gallery: {
       label: 'Photo gallery',
       openLabel: 'View photo',
@@ -246,10 +246,11 @@ export const en: SiteContent = {
       nextLabel: 'Next photo',
       items: [
         { src: '/img/galeria/galeria-01.jpg', alt: 'Portrait of Leyla Rangel' },
-        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel singing into the microphone' },
-        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel smiling' },
-        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel in the recording studio' },
-        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel smiling upwards' },
+        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel looking into the camera' },
+        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel portrait' },
+        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel wearing headphones in the recording studio' },
+        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel smiling at the microphone' },
+        { src: '/img/galeria/galeria-06.jpg', alt: 'Leyla Rangel recording in the booth' },
       ],
     },
     // Transcreation doc, TEXT 4

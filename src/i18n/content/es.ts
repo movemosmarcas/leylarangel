@@ -230,7 +230,7 @@ export const es = {
       taglineLine2: 'Yo soy la voz detrás de las historias que marcaron tu vida.',
       imageAlt: 'Leyla Rangel',
     },
-    // Galería (fotos provisionales: reemplazar los archivos en public/img/galeria/; admite 5 a 8 fotos)
+    // Galería (fotos definitivas en public/img/galeria/, formato horizontal 16:9)
     gallery: {
       label: 'Galería de fotos',
       openLabel: 'Ver foto',
@@ -239,10 +239,11 @@ export const es = {
       nextLabel: 'Foto siguiente',
       items: [
         { src: '/img/galeria/galeria-01.jpg', alt: 'Retrato de Leyla Rangel' },
-        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel cantando frente al micrófono' },
-        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel sonriendo' },
-        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel en el estudio de grabación' },
-        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel sonriendo hacia arriba' },
+        { src: '/img/galeria/galeria-02.jpg', alt: 'Leyla Rangel mirando a cámara' },
+        { src: '/img/galeria/galeria-03.jpg', alt: 'Leyla Rangel en retrato' },
+        { src: '/img/galeria/galeria-04.jpg', alt: 'Leyla Rangel con audífonos en el estudio de grabación' },
+        { src: '/img/galeria/galeria-05.jpg', alt: 'Leyla Rangel sonriendo frente al micrófono' },
+        { src: '/img/galeria/galeria-06.jpg', alt: 'Leyla Rangel grabando en cabina' },
       ],
     },
     // Doc. transcreación, TEXTO 4
